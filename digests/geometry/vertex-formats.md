@@ -1,10 +1,8 @@
 ---
 topic: geometry/vertex-formats
-status: under-review
+status: adopted
 findings:
 - F-0005
-- F-0016
-adopted: '2026-12-03'
-sample: true
+adopted: 2026-12-02
 ---
-Two vertex formats need care when geometry is decoded for the PC side. A stream with format 16 and a stride of 8 bytes carries packed positions rather than two floats, so acceleration-structure builders must decode it as positions (F-0005). Normals stored in format 26 are signed values and must be unpacked as signed, or lighting flips on surfaces facing away from the light (F-0016).
+A geometry stream using vertex format 16 with a stride of 8 bytes contains packed positions rather than two floats, requiring acceleration-structure builders to decode this data as positions (F-0005).
