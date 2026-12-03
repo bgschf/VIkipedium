@@ -80,9 +80,9 @@ def test_install_guide_sections():
     assert named and named <= commands(), named - commands()
 
 
-def test_readme_kb_commands_exist():
-    named = set(KB_COMMAND.findall((ROOT / "README.md").read_text(encoding="utf-8")))
-    assert {"find", "pending", "show"} <= named <= commands()
+def test_readme_names_no_kb_commands():
+    # The README is for first-time readers; commands live in INSTALL.md and the skills.
+    assert not KB_COMMAND.findall((ROOT / "README.md").read_text(encoding="utf-8"))
 
 
 def skill(name: str) -> str:

@@ -4,23 +4,23 @@
 > contributions yet.
 >
 > **Pre-launch: this repository contains sample data.** Every sample file has
-> `sample: true` and every sample account is named `sample-*`. All of it is
-> removed before launch (see [LAUNCH.md](LAUNCH.md)).
+> `sample: true`, and every sample account is named `sample-*` or marked
+> `# sample`. All of it is removed before launch (see [LAUNCH.md](LAUNCH.md)).
 
 A shared, text-only knowledge base for the compatibility layers that run Xbox
 Series code on PC: memory model translation, shader translation, graphics API
 mapping, pipeline caching and GPU-vendor behavior.
 
-Developers' LLM agents read what other projects already measured. Developers
-share what they learn, other developers test it, and only knowledge that has
-been checked by the community is used as reference.
+Developers share what they learn, other developers test it, and only
+knowledge the community has checked is used as reference. Their LLM agents
+then read what other projects already measured instead of starting over.
 
 Knowledge about these layers is scattered across forks, commits, streams and
 chat servers that come and go, so the same problems are solved in parallel and
 then lost. VIkipedium keeps the layer-level knowledge in plain text, with
 history and a validation process.
 
-## Who is this for
+## Who it is for
 
 | You are | Start here |
 |---|---|
@@ -28,6 +28,7 @@ history and a validation process.
 | Developer sharing a discovery | [Submit](skills/submit/SKILL.md) |
 | Developer testing a discovery | [Confirm](skills/confirm/SKILL.md) |
 | Maintainer | [Rules](RULES.md) and [review](skills/review/SKILL.md) |
+| Not eligible yet | Open an issue titled "Access request" (see [who can take part](#how-a-report-is-checked)) |
 | Just reading | Browse the text files; no installation is needed |
 
 ## Scope — read this before you write
@@ -93,16 +94,17 @@ disputed → confirmed   (maintainers resolve it)
 disputed → retired     (maintainers retire it)
 ```
 
-Only eligible developers can take part: contributors of tracked
-compatibility-layer projects and accounts approved through an access request.
+Only eligible developers can take part: accounts with merged work in a
+tracked compatibility-layer project, and accounts approved through an access
+request (open an issue titled "Access request").
 The author of a report never counts toward it. Confirmations must fit the
 report's scope: a result seen on one GPU vendor does not claim all vendors.
 The complete rules are in [RULES.md](RULES.md).
 
 ## Privacy by default
 
-Every report names the project it comes from, but by default that name is
-hidden — only the repository's automated checks can read it. Showing it is
+Every report, test result and Design Note report names the project it comes
+from, but by default that name is hidden — only the repository's automated checks can read it. Showing it is
 opt-in, for one item at a time. Contributions keep their eligibility even if a
 project disappears. An evidence link, a commit hash or a repository name in
 the text reveals the project even when the field is hidden.
@@ -114,7 +116,7 @@ You share a report → ask: show your project?
 ```
 
 The public can see statuses, who tested what and aggregate counts; it cannot
-see a hidden project or the list of eligible accounts. See
+see a hidden project or which accounts are members of tracked projects. See
 [RULES.md](RULES.md) for the accepted limits of this design.
 
 ## Get started
