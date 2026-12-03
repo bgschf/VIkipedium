@@ -18,7 +18,7 @@ folder when a `cd` fails.
 Tell the developer, in two sentences, what will happen: a clone of the
 knowledge repository outside this project, a small Python environment inside
 that clone, and a short block in this project's agent instructions that
-points to four skills (search, submit, confirm, review). Nothing is sent to
+points to five skills (search, submit, confirm, apply, review). Nothing is sent to
 the repository by the installation. Continue only on an explicit yes.
 
 ## 2. Prerequisites
@@ -80,8 +80,8 @@ re-running `pip install -e .` is enough.
 ## 6. Optional native skills
 
 Some agents load skills from a folder of `SKILL.md` files. If yours does,
-offer to make the four folders `<clone>/skills/search`, `submit`, `confirm`
-and `review` available there: a link (symbolic link or directory junction)
+offer to make the five folders `<clone>/skills/search`, `submit`, `confirm`,
+`apply` and `review` available there: a link (symbolic link or directory junction)
 keeps them current after each `git pull`; a copy has to be refreshed by
 running this guide again. Skipping this step loses nothing: the block from
 step 5 points to the files by path.

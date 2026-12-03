@@ -20,6 +20,8 @@ hand, paste everything from the start marker to the end marker.
         approach to another).
       - <clone>/skills/confirm/SKILL.md: when the developer tested a Finding,
         or asks what is waiting for tests in their area.
+      - <clone>/skills/apply/SKILL.md: when the developer wants to take part
+        but is not eligible yet, or wants to become a maintainer.
       - <clone>/skills/review/SKILL.md: maintainers of the knowledge
         repository only, to prepare the next queue item.
     - Always ask the developer first; nothing is sent without their explicit

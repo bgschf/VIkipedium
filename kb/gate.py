@@ -34,7 +34,8 @@ HELD = {
                                  "and the owner's approval."),
 }
 ACCESS = ("Only contributors of a tracked project and accounts listed in CONTRIBUTORS "
-          "can submit or confirm Findings. To be added, open an \"Access request\" issue.")
+          "can submit or confirm Findings. To be added, open an \"Access request\" issue "
+          "(the issue form, or the apply skill).")
 NO_STORE = ("the gate cannot read the private store; a maintainer must check the configuration "
             "(nothing was decided)")
 NO_KEY = ("the gate cannot read sealed fields; a maintainer must check the configuration "

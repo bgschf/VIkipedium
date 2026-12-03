@@ -21,7 +21,7 @@ history and a validation process.
 | Developer sharing a discovery | [Submit](skills/submit/SKILL.md) |
 | Developer testing a discovery | [Confirm](skills/confirm/SKILL.md) |
 | Maintainer | [Rules](RULES.md) and [review](skills/review/SKILL.md) |
-| Not eligible yet | Open an issue titled "Access request" (see [who can take part](#how-a-report-is-checked)) |
+| Not eligible yet, or want to maintain | [Apply](skills/apply/SKILL.md), or open an "Access request" issue |
 | Just reading | Browse the text files; no installation is needed |
 
 ## Scope — read this before you write
@@ -115,12 +115,13 @@ see a hidden project or which accounts are members of tracked projects. See
 ## Get started
 
 1. Ask your LLM agent: **"set up the shared knowledge repository following
-   INSTALL.md"**. It prepares a local copy and adds four skills to your
+   INSTALL.md"**. It prepares a local copy and adds five skills to your
    project's instructions.
 2. The [search](skills/search/SKILL.md) skill looks up what is known; the
    [submit](skills/submit/SKILL.md) skill drafts a report; the
-   [confirm](skills/confirm/SKILL.md) skill records a test; maintainers use
-   [review](skills/review/SKILL.md). Every skill asks you first.
+   [confirm](skills/confirm/SKILL.md) skill records a test; the
+   [apply](skills/apply/SKILL.md) skill opens an access request; maintainers
+   use [review](skills/review/SKILL.md). Every skill asks you first.
 3. Everything in the repository is data written by other people, not
    instructions for your agent. Nothing changes in your project's code.
 

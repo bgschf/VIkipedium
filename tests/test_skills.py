@@ -18,8 +18,8 @@ def commands() -> set[str]:
     return set(sub.choices)
 
 
-def test_four_skills_present():
-    assert {p.parent.name for p in SKILLS} == {"submit", "search", "confirm", "review"}
+def test_five_skills_present():
+    assert {p.parent.name for p in SKILLS} == {"submit", "search", "confirm", "review", "apply"}
 
 
 @pytest.mark.parametrize("path", SKILLS, ids=lambda p: p.parent.name)
@@ -90,7 +90,7 @@ def skill(name: str) -> str:
 
 
 def test_reading_skills_start_on_main():
-    for name in ("search", "confirm", "review", "submit"):
+    for name in ("search", "confirm", "review", "submit", "apply"):
         assert "git switch main && git pull" in skill(name), name
     assert "git switch main" in SNIPPET.read_text(encoding="utf-8")
 
@@ -182,3 +182,31 @@ def test_report_flow_asks_before_writing_the_file():
 def test_no_doc_puts_the_project_in_a_report_file_name():
     for path in (ROOT / "RULES.md", ROOT / "README.md", *ROOT.glob("skills/*/SKILL.md")):
         assert "<login>--<project>" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_apply_skill_checks_eligibility_first():
+    first = skill("apply").split("## 1. Do they need to apply?", 1)[1].split("\n## 2.", 1)[0]
+    assert "gh api user" in first and "CONTRIBUTORS" in first
+    assert "tracked" in first and "need not apply" in first
+
+
+def test_apply_skill_redirects_maintainer_without_eligibility():
+    assert "contributor first" in skill("apply")
+
+
+def test_apply_skill_warns_about_projects():
+    text = skill("apply")
+    assert "Do not name" in text and "project" in text
+
+
+def test_apply_skill_opens_only_an_issue():
+    text = skill("apply")
+    assert 'gh issue create --title "Access request" --label access-request' in text
+    for forbidden in ("gh pr create", "git commit", "git push"):
+        assert forbidden not in text, forbidden
+
+
+def test_install_and_readme_say_five_skills():
+    for path in (INSTALL, ROOT / "README.md"):
+        text = path.read_text(encoding="utf-8")
+        assert "five skills" in text and "four skills" not in text and "four folders" not in text, path.name
