@@ -2,7 +2,7 @@
 
 This repository holds **sample data** until launch. Every sample Finding and
 confirmation has `sample: true` in its frontmatter, and every sample account
-is named `sample-*`.
+is named `sample-*` or marked `# sample`.
 
 Before the repository becomes the official, public version:
 
@@ -67,3 +67,9 @@ repositories).
    `needs-maintainer`. Residual risk: anyone with Write could post `kb/gate` and
    `kb/approvals` statuses from a workflow on a branch they push, so Write
    stays with the owner.
+7. Allow the gate's trigger: GitHub blocks `pull_request_target` on public
+   repositories unless an Actions policy allows it, and the gate then fails at
+   startup on every pull request. Settings, Actions, Policies: a policy with
+   enforcement **Active**, targeting only `.github/workflows/gate.yml`, whose
+   event rule allows `pull_request_target`. The gate never runs code from the
+   pull request, which is the condition GitHub sets for allowing it.
