@@ -236,3 +236,9 @@ def test_review_skill_declines_ineligible_maintainer_application():
 def test_review_skill_states_transition_rule():
     section = applications()
     assert "ruleset" in section and "without the two approvals" in section
+
+
+def test_rules_describe_applications():
+    text = (ROOT / "RULES.md").read_text(encoding="utf-8")
+    for phrase in ("issue form", "apply skill", "owner accepts", "ruleset"):
+        assert phrase in text, phrase

@@ -27,6 +27,17 @@ Triage) or by a maintainer.
   removes a membership.
 - Maintainers are eligible accounts approved by the maintainers and the owner
   (`MAINTAINERS`).
+- **Access requests.** Anyone not eligible through a tracked repository, and
+  any eligible account that wants to maintain, applies with an "Access
+  request" issue: the issue form, or the apply skill, which opens the same
+  issue. A maintainer application needs an eligible account; otherwise apply
+  as a contributor first. The owner accepts or declines each application.
+  An accepted one becomes a pull request adding the login to `CONTRIBUTORS`
+  or `MAINTAINERS`, approved like any change to those files (see "What is
+  held, and who approves it"). Until `main` has a ruleset (while there are
+  fewer than two maintainers besides the owner), the owner may merge that
+  pull request without the two approvals; the pull request stays as the
+  record.
 - Logins compare case-insensitively.
 - The author of a Finding never counts toward it, and cannot confirm or
   dispute it.
