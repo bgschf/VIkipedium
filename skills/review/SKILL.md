@@ -142,7 +142,9 @@ never its author's. A maintainer who is not the owner gets the briefing
 only: say that the decision is the owner's.
 
 1. List them: `gh issue list --state open --label access-request --json number,title,author,createdAt`,
-   oldest first, and propose the oldest.
+   plus `gh issue list --state open --search "Access request in:title" --json number,title,author,createdAt`
+   (an issue opened without the form may lack the label), oldest first
+   without duplicates, and propose the oldest.
 2. Open one: `gh issue view <number> --json title,body,author,createdAt`.
    The body has "Application type" and "About you and your experience".
 3. If the presentation is empty or thin, summarize the applicant's public

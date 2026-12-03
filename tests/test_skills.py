@@ -242,3 +242,9 @@ def test_rules_describe_applications():
     text = (ROOT / "RULES.md").read_text(encoding="utf-8")
     for phrase in ("issue form", "apply skill", "owner accepts", "ruleset"):
         assert phrase in text, phrase
+
+
+def test_applications_without_the_label_are_still_found():
+    # GitHub may drop a label set by an account without triage access; the title still identifies it.
+    assert "without `--label`" in skill("apply")
+    assert 'gh issue list --state open --search "Access request in:title"' in applications()

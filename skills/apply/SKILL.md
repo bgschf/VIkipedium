@@ -64,6 +64,8 @@ nothing is sent.
 ## 4. Send
 
 1. `gh issue create --title "Access request" --label access-request --body "<the text above>"`.
+   If GitHub refuses the label (accounts without triage access may not set
+   labels), run the same command without `--label`: the title is enough.
 2. Give them the issue link. Tell them what happens next: the owner reviews
    the application; if it is accepted, a pull request adds their login and
    the maintainers approve it; the issue is closed with a link to it either
