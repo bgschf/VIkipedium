@@ -1,0 +1,35 @@
+name: Access request
+description: Apply to contribute to VIkipedium or to become a maintainer.
+title: Access request
+labels: [access-request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Contributors of a tracked compatibility-layer project (merged work in
+        one of its GitHub repositories) are eligible already and need not
+        apply. Everyone else applies here to contribute.
+
+        A maintainer must already be eligible: if you are not, apply as a
+        contributor first. The repository owner reviews every application;
+        an accepted one becomes a pull request that the maintainers approve.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Application type
+      options:
+        - contributor
+        - maintainer
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: About you and your experience
+      description: >-
+        Optional. Who you are and your experience with compatibility layers,
+        in general terms. Do not name a tracked project or a private
+        repository, and nothing about a game, its executable or assets, or
+        how to obtain builds. This issue is public.
+    validations:
+      required: false

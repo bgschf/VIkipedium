@@ -43,7 +43,7 @@ repositories).
 1. Settings, Actions, General: enable **Allow GitHub Actions to create and
    approve pull requests** (promotion pull requests need it).
 2. Create the labels `promotion`, `disputed`, `new-topic`, `digest`, `governance`,
-   `rule-change` and `needs-maintainer`.
+   `rule-change`, `needs-maintainer`, `design-note` and `access-request`.
 3. Create the deploy key: `ssh-keygen -t ed25519 -f status-key -N ""`. Add
    `status-key.pub` as a deploy key **with write access** (Settings, Deploy
    keys), and the private key as the Actions secret `STATUS_DEPLOY_KEY`.
