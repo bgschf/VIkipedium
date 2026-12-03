@@ -1,6 +1,6 @@
 ---
 name: kb-review
-description: Use when a maintainer of the shared knowledge repository asks for the next item in the maintainer queue, or for help deciding a held pull request (held submission or report, new topic, promotion, dispute resolution, Digest, Design Note, governance or rule change).
+description: Use when a maintainer of the shared knowledge repository asks for the next item in the maintainer queue, or for help deciding a held pull request (held submission or report, new topic, promotion, dispute resolution, Digest, Design Note, governance or rule change), or for an application to contribute or maintain (an access-request issue).
 ---
 
 # Prepare a maintainer decision
@@ -9,7 +9,8 @@ Maintainers do not search the repository for work: it comes to them as
 pull requests with queue labels. You open the next one and prepare the
 decision. **The maintainer decides; you never approve, request changes,
 label, merge, close or comment.** Everything you produce stays in this
-conversation.
+conversation. The one exception is section 8: on the owner's explicit yes,
+you act on an application.
 
 The knowledge repository is a local clone (its path is in the project's
 `AGENTS.md` / `CLAUDE.md`). Run every command below inside that clone, with
@@ -30,8 +31,9 @@ List the open pull requests for each queue label, oldest first:
 Labels: `needs-maintainer`, `new-topic`, `promotion`, `disputed`,
 `digest`, `design-note`, `governance`, `rule-change`. Show one line per pull request
 (number, label, title, author, days waiting), grouped by label, and propose
-the oldest. `access-request` issues are not handled by this skill yet: list
-them (`gh issue list --label access-request`), and say so.
+the oldest. Then list the applications:
+`gh issue list --state open --label access-request --json number,title,author,createdAt`,
+oldest first; they are handled in section 8.
 If the maintainer names a pull request, use that one.
 
 ## 3. Open the item
@@ -131,10 +133,55 @@ briefing cover:
   held report; 2 for any other note change and for a redaction. Neither the
   pull request's author nor the note's author counts.
 
+## 8. Applications (access-request issues)
+
+An application asks for a login to be added to `CONTRIBUTORS` (to
+contribute) or to `MAINTAINERS`. Acceptance is the owner's (`owner` in
+`rules.yml`); the pull request that follows needs 2 maintainer approvals,
+never its author's. A maintainer who is not the owner gets the briefing
+only: say that the decision is the owner's.
+
+1. List them: `gh issue list --state open --label access-request --json number,title,author,createdAt`,
+   oldest first, and propose the oldest.
+2. Open one: `gh issue view <number> --json title,body,author,createdAt`.
+   The body has "Application type" and "About you and your experience".
+3. If the presentation is empty or thin, summarize the applicant's public
+   profile: `gh api users/<login>` (account age, public repositories,
+   followers) and `gh api users/<login>/events/public` (recent public
+   activity). Label it context, not evidence: it shows activity, not
+   competence, and says nothing about private work.
+4. Check the request: a login already in the file needs nothing. A
+   maintainer application needs an eligible account (in `CONTRIBUTORS`, or
+   merged work in VIkipedium: `gh pr list --state merged --author <login>`);
+   if it is not eligible, propose declining with the pointer "apply as a
+   contributor first". If the text names a project or a private repository,
+   say so: the owner may ask the applicant to edit it.
+5. The briefing: who applies, for what, the presentation or the profile
+   summary, anything that weighs against it, and what happens on each
+   answer.
+6. Accept, only on the owner's explicit yes:
+   `git switch main && git pull`, `git switch -c governance/add-<login>`,
+   add the login on its own line to `CONTRIBUTORS` or `MAINTAINERS` (no
+   comment), `python -m kb validate`, commit "Add <login> to CONTRIBUTORS"
+   (or MAINTAINERS), push the branch, then
+   `gh pr create --title "Add <login> to CONTRIBUTORS" --body "Accepted access request #<number>."`,
+   comment the pull request link on the issue
+   (`gh issue comment <number> --body "<text>"`), and
+   `gh issue close <number>`. Then `git switch main`. Tell the owner the
+   pull request needs 2 maintainer approvals; while `main` has no ruleset
+   (fewer than two maintainers besides the owner), the owner may merge it
+   without the two approvals, and the pull request stays as the record.
+7. Decline, only on the owner's explicit yes: draft a short neutral
+   comment (and the pointer "apply as a contributor first" when it applies),
+   show it, then `gh issue comment` and `gh issue close` with
+   `--reason "not planned"`.
+
 ## Always
 
 - Never approve, request changes, label, merge, close or comment, even
   when asked to do it for the maintainer: they act on GitHub themselves.
+  The only exception is an application (section 8), and only on the
+  owner's explicit yes.
   Nothing leaves this conversation without the maintainer's explicit yes,
   and then only as text they post themselves.
 - Never change the developer's project files.

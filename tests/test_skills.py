@@ -210,3 +210,29 @@ def test_install_and_readme_say_five_skills():
     for path in (INSTALL, ROOT / "README.md"):
         text = path.read_text(encoding="utf-8")
         assert "five skills" in text and "four skills" not in text and "four folders" not in text, path.name
+
+
+def applications() -> str:
+    return skill("review").split("## 8. Applications (access-request issues)", 1)[1].split("\n## Always", 1)[0]
+
+
+def test_review_skill_handles_applications():
+    text = skill("review")
+    assert "gh issue list --state open --label access-request" in text
+    assert "gh api users/" in text and "context, not evidence" in text
+    assert "not handled by this skill yet" not in text
+
+
+def test_review_skill_acts_on_applications_only_after_owner_yes():
+    section = applications()
+    for phrase in ("owner", "explicit yes", "gh pr create", "gh issue close", "Add <login> to"):
+        assert phrase in section, phrase
+
+
+def test_review_skill_declines_ineligible_maintainer_application():
+    assert "contributor first" in applications()
+
+
+def test_review_skill_states_transition_rule():
+    section = applications()
+    assert "ruleset" in section and "without the two approvals" in section
