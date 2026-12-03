@@ -1,12 +1,5 @@
 # VIkipedium
 
-> **Work in progress.** VIkipedium is still being built and is not open for
-> contributions yet.
->
-> **Pre-launch: this repository contains sample data.** Every sample file has
-> `sample: true`, and every sample account is named `sample-*` or marked
-> `# sample`. All of it is removed before launch (see [LAUNCH.md](LAUNCH.md)).
-
 A shared, text-only knowledge base for the compatibility layers that run Xbox
 Series code on PC: memory model translation, shader translation, graphics API
 mapping, pipeline caching and GPU-vendor behavior.
